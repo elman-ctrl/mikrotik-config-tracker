@@ -1,0 +1,9 @@
+*.rsc
+!examples/before.rsc
+!examples/after.rsc
+*.db*
+*.sqlite*
+*.html
+*.json
+__pycache__/
+.venv/
