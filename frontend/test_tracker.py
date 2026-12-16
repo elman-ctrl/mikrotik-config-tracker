@@ -10,8 +10,8 @@ from tracker import compare, history, main, parse, report
 
 class ReviewTests(unittest.TestCase):
     def setUp(self):
-        self.a = Path("examples/before.rsc").read_text()
-        self.b = Path("examples/after.rsc").read_text()
+        self.a = Path("template/examples/before.rsc").read_text()
+        self.b = Path("template/examples/after.rsc").read_text()
         self.rows = compare(self.a, self.b)
 
     def test_example(self):
@@ -58,5 +58,5 @@ class ReviewTests(unittest.TestCase):
     def test_check(self):
         with redirect_stdout(io.StringIO()):
             for filename, expected in (("after", 1), ("before", 0)):
-                self.assertEqual(main(["diff", "examples/before.rsc",
-                                       f"examples/{filename}.rsc", "--check"]), expected)
+                self.assertEqual(main(["diff", "template/examples/before.rsc",
+                                       f"template/examples/{filename}.rsc", "--check"]), expected)

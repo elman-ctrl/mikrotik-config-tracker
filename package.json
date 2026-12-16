@@ -1,0 +1,12 @@
+{
+  "name": "mikrotik-config-tracker",
+  "private": true,
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "python -m unittest discover -s frontend -v",
+    "demo": "python frontend/tracker.py diff template/examples/before.rsc template/examples/after.rsc"
+  }
+}
