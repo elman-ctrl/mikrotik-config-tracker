@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 import sqlite3
+from contextlib import closing
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
 from html import escape
@@ -89,14 +90,17 @@ def compare(before, after):
 
 
 def history(path, changes=None):
-    with sqlite3.connect(path) as db:
+    if changes is None:
+        # A history lookup must never initialize or modify a supplied database.
+        uri = Path(path).resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True)) as db:
+            return [dict(id=i, utc=t, changes=json.loads(data))
+                    for i, t, data in db.execute(
+                        "SELECT id, utc, data FROM reviews ORDER BY id DESC")]
+    with closing(sqlite3.connect(path)) as db, db:
         db.execute("CREATE TABLE IF NOT EXISTS reviews (id INTEGER PRIMARY KEY, utc TEXT, data TEXT)")
-        if changes is not None:
-            db.execute("INSERT INTO reviews(utc,data) VALUES (?,?)",
-                       (datetime.now(timezone.utc).isoformat(), json.dumps(changes)))
-            return
-        return [dict(id=i, utc=t, changes=json.loads(data))
-                for i, t, data in db.execute("SELECT * FROM reviews ORDER BY id DESC")]
+        db.execute("INSERT INTO reviews(utc,data) VALUES (?,?)",
+                   (datetime.now(timezone.utc).isoformat(), json.dumps(changes)))
 
 
 def report(rows):

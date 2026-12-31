@@ -14,7 +14,7 @@ python frontend/tracker.py history reviews.db
 python -m unittest discover -s frontend -v
 ```
 
-Open `review.html` in a browser. Use a new filename for each report to avoid overwriting earlier evidence. Reuse the database to append timestamped reviews. History returns JSON with the newest review first.
+Open `review.html` in a browser. Use a new filename for each report to avoid overwriting earlier evidence. Reuse the database to append timestamped reviews. History opens an existing Tracker review database read-only and returns JSON with the newest review first. Missing databases or databases without a reviews table are errors; a history lookup never initializes them.
 
 | Observation | What to verify |
 | --- | --- |
